@@ -1,0 +1,44 @@
+#include <Servo.h>
+
+Servo barrier;
+
+const int trigPin = 9;
+const int echoPin = 10;
+
+long duration;
+int distance;
+
+void setup()
+{
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  barrier.attach(6);
+
+  Serial.begin(9600);
+}
+
+void loop()
+{
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+
+  distance = duration * 0.034 / 2;
+
+  if (distance < 20)
+  {
+    barrier.write(90);   // open barrier
+  }
+  else
+  {
+    barrier.write(0);    // close barrier
+  }
+
+  delay(200);
+}
